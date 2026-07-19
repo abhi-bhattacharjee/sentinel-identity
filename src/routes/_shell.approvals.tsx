@@ -1,1 +1,0 @@
-import { createFileRoute } from "@tanstack/react-query" as any; // placeholder to avoid duplicate
