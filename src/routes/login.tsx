@@ -1,3 +1,4 @@
+import { login } from "@/lib/api";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useState } from "react";
 import {
@@ -18,11 +19,28 @@ function LoginPage() {
   const [submitting, setSubmitting] = useState(false);
   const navigate = useNavigate();
 
-  const submit = (e: React.FormEvent) => {
-    e.preventDefault();
+  const submit = async (e: React.FormEvent) => {
+  e.preventDefault();
+
+  console.log("Submit clicked");
+
+  try {
     setSubmitting(true);
-    setTimeout(() => navigate({ to: "/waiting" }), 700);
-  };
+
+    console.log("Calling login API...");
+
+    const result = await login(email);
+
+    console.log(result);
+
+    navigate({ to: "/waiting" });
+
+  } catch (err) {
+    console.error(err);
+  } finally {
+    setSubmitting(false);
+  }
+};
 
   const recognized = email.includes("@");
 

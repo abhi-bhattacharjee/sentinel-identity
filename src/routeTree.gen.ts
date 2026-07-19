@@ -9,22 +9,26 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
-import { Route as WaitingRouteImport } from './routes/waiting'
-import { Route as LoginRouteImport } from './routes/login'
-import { Route as ShellRouteImport } from './routes/_shell'
 import { Route as IndexRouteImport } from './routes/index'
-import { Route as ShellSettingsRouteImport } from './routes/_shell.settings'
-import { Route as ShellSecurityRouteImport } from './routes/_shell.security'
-import { Route as ShellRiskRouteImport } from './routes/_shell.risk'
-import { Route as ShellRecoveryRouteImport } from './routes/_shell.recovery'
-import { Route as ShellDevicesRouteImport } from './routes/_shell.devices'
-import { Route as ShellDashboardRouteImport } from './routes/_shell.dashboard'
-import { Route as ShellAuditRouteImport } from './routes/_shell.audit'
+import { Route as ShellRouteImport } from './routes/_shell'
+import { Route as LoginRouteImport } from './routes/login'
+import { Route as WaitingRouteImport } from './routes/waiting'
 import { Route as ShellApprovalsRouteImport } from './routes/_shell.approvals'
+import { Route as ShellAuditRouteImport } from './routes/_shell.audit'
+import { Route as ShellDashboardRouteImport } from './routes/_shell.dashboard'
+import { Route as ShellDevicesRouteImport } from './routes/_shell.devices'
+import { Route as ShellRecoveryRouteImport } from './routes/_shell.recovery'
+import { Route as ShellRiskRouteImport } from './routes/_shell.risk'
+import { Route as ShellSecurityRouteImport } from './routes/_shell.security'
+import { Route as ShellSettingsRouteImport } from './routes/_shell.settings'
 
-const WaitingRoute = WaitingRouteImport.update({
-  id: '/waiting',
-  path: '/waiting',
+const IndexRoute = IndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ShellRoute = ShellRouteImport.update({
+  id: '/_shell',
   getParentRoute: () => rootRouteImport,
 } as any)
 const LoginRoute = LoginRouteImport.update({
@@ -32,43 +36,14 @@ const LoginRoute = LoginRouteImport.update({
   path: '/login',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ShellRoute = ShellRouteImport.update({
-  id: '/_shell',
+const WaitingRoute = WaitingRouteImport.update({
+  id: '/waiting',
+  path: '/waiting',
   getParentRoute: () => rootRouteImport,
 } as any)
-const IndexRoute = IndexRouteImport.update({
-  id: '/',
-  path: '/',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ShellSettingsRoute = ShellSettingsRouteImport.update({
-  id: '/settings',
-  path: '/settings',
-  getParentRoute: () => ShellRoute,
-} as any)
-const ShellSecurityRoute = ShellSecurityRouteImport.update({
-  id: '/security',
-  path: '/security',
-  getParentRoute: () => ShellRoute,
-} as any)
-const ShellRiskRoute = ShellRiskRouteImport.update({
-  id: '/risk',
-  path: '/risk',
-  getParentRoute: () => ShellRoute,
-} as any)
-const ShellRecoveryRoute = ShellRecoveryRouteImport.update({
-  id: '/recovery',
-  path: '/recovery',
-  getParentRoute: () => ShellRoute,
-} as any)
-const ShellDevicesRoute = ShellDevicesRouteImport.update({
-  id: '/devices',
-  path: '/devices',
-  getParentRoute: () => ShellRoute,
-} as any)
-const ShellDashboardRoute = ShellDashboardRouteImport.update({
-  id: '/dashboard',
-  path: '/dashboard',
+const ShellApprovalsRoute = ShellApprovalsRouteImport.update({
+  id: '/approvals',
+  path: '/approvals',
   getParentRoute: () => ShellRoute,
 } as any)
 const ShellAuditRoute = ShellAuditRouteImport.update({
@@ -76,9 +51,34 @@ const ShellAuditRoute = ShellAuditRouteImport.update({
   path: '/audit',
   getParentRoute: () => ShellRoute,
 } as any)
-const ShellApprovalsRoute = ShellApprovalsRouteImport.update({
-  id: '/approvals',
-  path: '/approvals',
+const ShellDashboardRoute = ShellDashboardRouteImport.update({
+  id: '/dashboard',
+  path: '/dashboard',
+  getParentRoute: () => ShellRoute,
+} as any)
+const ShellDevicesRoute = ShellDevicesRouteImport.update({
+  id: '/devices',
+  path: '/devices',
+  getParentRoute: () => ShellRoute,
+} as any)
+const ShellRecoveryRoute = ShellRecoveryRouteImport.update({
+  id: '/recovery',
+  path: '/recovery',
+  getParentRoute: () => ShellRoute,
+} as any)
+const ShellRiskRoute = ShellRiskRouteImport.update({
+  id: '/risk',
+  path: '/risk',
+  getParentRoute: () => ShellRoute,
+} as any)
+const ShellSecurityRoute = ShellSecurityRouteImport.update({
+  id: '/security',
+  path: '/security',
+  getParentRoute: () => ShellRoute,
+} as any)
+const ShellSettingsRoute = ShellSettingsRouteImport.update({
+  id: '/settings',
+  path: '/settings',
   getParentRoute: () => ShellRoute,
 } as any)
 
@@ -175,18 +175,11 @@ export interface RootRouteChildren {
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    '/waiting': {
-      id: '/waiting'
-      path: '/waiting'
-      fullPath: '/waiting'
-      preLoaderRoute: typeof WaitingRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/login': {
-      id: '/login'
-      path: '/login'
-      fullPath: '/login'
-      preLoaderRoute: typeof LoginRouteImport
+    '/': {
+      id: '/'
+      path: '/'
+      fullPath: '/'
+      preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/_shell': {
@@ -196,53 +189,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ShellRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/': {
-      id: '/'
-      path: '/'
-      fullPath: '/'
-      preLoaderRoute: typeof IndexRouteImport
+    '/login': {
+      id: '/login'
+      path: '/login'
+      fullPath: '/login'
+      preLoaderRoute: typeof LoginRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/_shell/settings': {
-      id: '/_shell/settings'
-      path: '/settings'
-      fullPath: '/settings'
-      preLoaderRoute: typeof ShellSettingsRouteImport
-      parentRoute: typeof ShellRoute
+    '/waiting': {
+      id: '/waiting'
+      path: '/waiting'
+      fullPath: '/waiting'
+      preLoaderRoute: typeof WaitingRouteImport
+      parentRoute: typeof rootRouteImport
     }
-    '/_shell/security': {
-      id: '/_shell/security'
-      path: '/security'
-      fullPath: '/security'
-      preLoaderRoute: typeof ShellSecurityRouteImport
-      parentRoute: typeof ShellRoute
-    }
-    '/_shell/risk': {
-      id: '/_shell/risk'
-      path: '/risk'
-      fullPath: '/risk'
-      preLoaderRoute: typeof ShellRiskRouteImport
-      parentRoute: typeof ShellRoute
-    }
-    '/_shell/recovery': {
-      id: '/_shell/recovery'
-      path: '/recovery'
-      fullPath: '/recovery'
-      preLoaderRoute: typeof ShellRecoveryRouteImport
-      parentRoute: typeof ShellRoute
-    }
-    '/_shell/devices': {
-      id: '/_shell/devices'
-      path: '/devices'
-      fullPath: '/devices'
-      preLoaderRoute: typeof ShellDevicesRouteImport
-      parentRoute: typeof ShellRoute
-    }
-    '/_shell/dashboard': {
-      id: '/_shell/dashboard'
-      path: '/dashboard'
-      fullPath: '/dashboard'
-      preLoaderRoute: typeof ShellDashboardRouteImport
+    '/_shell/approvals': {
+      id: '/_shell/approvals'
+      path: '/approvals'
+      fullPath: '/approvals'
+      preLoaderRoute: typeof ShellApprovalsRouteImport
       parentRoute: typeof ShellRoute
     }
     '/_shell/audit': {
@@ -252,11 +217,46 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ShellAuditRouteImport
       parentRoute: typeof ShellRoute
     }
-    '/_shell/approvals': {
-      id: '/_shell/approvals'
-      path: '/approvals'
-      fullPath: '/approvals'
-      preLoaderRoute: typeof ShellApprovalsRouteImport
+    '/_shell/dashboard': {
+      id: '/_shell/dashboard'
+      path: '/dashboard'
+      fullPath: '/dashboard'
+      preLoaderRoute: typeof ShellDashboardRouteImport
+      parentRoute: typeof ShellRoute
+    }
+    '/_shell/devices': {
+      id: '/_shell/devices'
+      path: '/devices'
+      fullPath: '/devices'
+      preLoaderRoute: typeof ShellDevicesRouteImport
+      parentRoute: typeof ShellRoute
+    }
+    '/_shell/recovery': {
+      id: '/_shell/recovery'
+      path: '/recovery'
+      fullPath: '/recovery'
+      preLoaderRoute: typeof ShellRecoveryRouteImport
+      parentRoute: typeof ShellRoute
+    }
+    '/_shell/risk': {
+      id: '/_shell/risk'
+      path: '/risk'
+      fullPath: '/risk'
+      preLoaderRoute: typeof ShellRiskRouteImport
+      parentRoute: typeof ShellRoute
+    }
+    '/_shell/security': {
+      id: '/_shell/security'
+      path: '/security'
+      fullPath: '/security'
+      preLoaderRoute: typeof ShellSecurityRouteImport
+      parentRoute: typeof ShellRoute
+    }
+    '/_shell/settings': {
+      id: '/_shell/settings'
+      path: '/settings'
+      fullPath: '/settings'
+      preLoaderRoute: typeof ShellSettingsRouteImport
       parentRoute: typeof ShellRoute
     }
   }
