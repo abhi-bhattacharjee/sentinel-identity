@@ -15,6 +15,7 @@ import { Route as ShellRouteImport } from './routes/_shell'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as ShellDevicesRouteImport } from './routes/_shell.devices'
 import { Route as ShellDashboardRouteImport } from './routes/_shell.dashboard'
+import { Route as ShellApprovalsRouteImport } from './routes/_shell.approvals'
 
 const WaitingRoute = WaitingRouteImport.update({
   id: '/waiting',
@@ -45,11 +46,17 @@ const ShellDashboardRoute = ShellDashboardRouteImport.update({
   path: '/dashboard',
   getParentRoute: () => ShellRoute,
 } as any)
+const ShellApprovalsRoute = ShellApprovalsRouteImport.update({
+  id: '/approvals',
+  path: '/approvals',
+  getParentRoute: () => ShellRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/login': typeof LoginRoute
   '/waiting': typeof WaitingRoute
+  '/approvals': typeof ShellApprovalsRoute
   '/dashboard': typeof ShellDashboardRoute
   '/devices': typeof ShellDevicesRoute
 }
@@ -57,6 +64,7 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/login': typeof LoginRoute
   '/waiting': typeof WaitingRoute
+  '/approvals': typeof ShellApprovalsRoute
   '/dashboard': typeof ShellDashboardRoute
   '/devices': typeof ShellDevicesRoute
 }
@@ -66,20 +74,28 @@ export interface FileRoutesById {
   '/_shell': typeof ShellRouteWithChildren
   '/login': typeof LoginRoute
   '/waiting': typeof WaitingRoute
+  '/_shell/approvals': typeof ShellApprovalsRoute
   '/_shell/dashboard': typeof ShellDashboardRoute
   '/_shell/devices': typeof ShellDevicesRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/login' | '/waiting' | '/dashboard' | '/devices'
+  fullPaths:
+    | '/'
+    | '/login'
+    | '/waiting'
+    | '/approvals'
+    | '/dashboard'
+    | '/devices'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/login' | '/waiting' | '/dashboard' | '/devices'
+  to: '/' | '/login' | '/waiting' | '/approvals' | '/dashboard' | '/devices'
   id:
     | '__root__'
     | '/'
     | '/_shell'
     | '/login'
     | '/waiting'
+    | '/_shell/approvals'
     | '/_shell/dashboard'
     | '/_shell/devices'
   fileRoutesById: FileRoutesById
@@ -135,15 +151,24 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ShellDashboardRouteImport
       parentRoute: typeof ShellRoute
     }
+    '/_shell/approvals': {
+      id: '/_shell/approvals'
+      path: '/approvals'
+      fullPath: '/approvals'
+      preLoaderRoute: typeof ShellApprovalsRouteImport
+      parentRoute: typeof ShellRoute
+    }
   }
 }
 
 interface ShellRouteChildren {
+  ShellApprovalsRoute: typeof ShellApprovalsRoute
   ShellDashboardRoute: typeof ShellDashboardRoute
   ShellDevicesRoute: typeof ShellDevicesRoute
 }
 
 const ShellRouteChildren: ShellRouteChildren = {
+  ShellApprovalsRoute: ShellApprovalsRoute,
   ShellDashboardRoute: ShellDashboardRoute,
   ShellDevicesRoute: ShellDevicesRoute,
 }
