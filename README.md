@@ -1,46 +1,62 @@
-# 🛡️ Sentinel Guardian
+# 🛡️ Sentinel
 ### Adaptive Passwordless Identity Verification Platform
 
-> **Sentinel Guardian** is a modern passwordless authentication platform that replaces traditional passwords and OTPs with trusted devices, contextual risk analysis, and enterprise approval workflows.
+> **Sentinel** is a modern passwordless authentication platform that replaces traditional passwords and OTPs with trusted devices, contextual risk analysis, and enterprise approval workflows.
 
-Built as a full-stack authentication solution, Sentinel combines a modern frontend with a scalable backend to demonstrate the future of secure enterprise identity management.
+Built as a full-stack authentication solution, Sentinel combines a modern React frontend with a Xano backend to demonstrate secure enterprise identity management.
+
+---
+
+# 🌐 Live Demo
+
+**Website**
+
+https://sentinel-identity.vercel.app
+
+Experience Sentinel instantly without any local setup.
 
 ---
 
 ## 🚀 Features
 
 ### 🔐 Passwordless Authentication
-- Login using registered email
-- Trusted device recognition
-- Session token generation
-- Password-free sign in
+
+- Email-based passwordless sign in
+- Secure session creation
+- Trusted device login flow
+- Password-free authentication
 
 ### 📱 Trusted Device Verification
-- Device fingerprint validation
-- Registered device detection
+
+- Trusted device recognition
+- Device validation workflow
 - Secure session establishment
 
-### ⚡ Adaptive Risk Engine
-- Contextual risk evaluation
-- Device-based trust scoring
-- Enterprise-ready authentication flow
+### ⚡ Adaptive Risk Authentication
+
+- Context-aware authentication flow
+- Device trust evaluation
+- Enterprise-oriented authentication design
 
 ### 👥 Enterprise Approval Workflow
+
 - Approval request simulation
-- Waiting room for authentication
-- Secure approval process
+- Waiting room authentication
+- Multi-step login experience
 
 ### 📊 Security Dashboard
-- Security score overview
-- Active session monitoring
-- Trusted devices management
-- Risk analytics
-- Login activity visualization
+
+- Security overview
+- Active sessions
+- Trusted devices
+- Login activity
+- Risk insights
 
 ### 📜 Audit & Governance
+
 - Audit logs
-- Session tracking
-- Recovery workflow
+- Session monitoring
+- Recovery management
 - Security settings
 
 ---
@@ -50,14 +66,14 @@ Built as a full-stack authentication solution, Sentinel combines a modern fronte
 ```text
                 ┌────────────────────────┐
                 │      React Frontend     │
-                │     (Lovable + Vite)    │
+                │  (Lovable + Vite + TS)  │
                 └────────────┬────────────┘
                              │
                         Fetch API
                              │
                 ┌────────────▼────────────┐
-                │        Xano Backend      │
-                │   REST APIs & Database   │
+                │       Xano Backend       │
+                │    REST APIs & Logic     │
                 └────────────┬────────────┘
                              │
                ┌─────────────▼─────────────┐
@@ -79,7 +95,7 @@ Built as a full-stack authentication solution, Sentinel combines a modern fronte
 - TanStack Router
 - Tailwind CSS
 - shadcn/ui
-- Lucide Icons
+- Lucide React
 
 ## Backend
 
@@ -89,6 +105,10 @@ Built as a full-stack authentication solution, Sentinel combines a modern fronte
 ## Database
 
 - Xano Database
+
+## Deployment
+
+- Vercel
 
 ## Version Control
 
@@ -130,34 +150,34 @@ src
 
 ```text
 User Login
-     │
-     ▼
-Enter Email
-     │
-     ▼
-Login API (Xano)
-     │
-     ▼
-Validate User
-     │
-     ▼
-Generate Session
-     │
-     ▼
+      │
+      ▼
+Enter Registered Email
+      │
+      ▼
+Xano Login API
+      │
+      ▼
+User Validation
+      │
+      ▼
+Session Creation
+      │
+      ▼
 Trusted Device Verification
-     │
-     ▼
-Approval Request
-     │
-     ▼
-Dashboard Access
+      │
+      ▼
+Approval Workflow
+      │
+      ▼
+Security Dashboard
 ```
 
 ---
 
 # 📡 Backend APIs
 
-Implemented REST APIs include:
+Implemented REST APIs
 
 - Login
 - Logout
@@ -172,7 +192,9 @@ Implemented REST APIs include:
 
 ---
 
-# 🗄️ Database Tables
+# 🗄️ Database
+
+Tables
 
 - Users
 - Sessions
@@ -187,33 +209,29 @@ Implemented REST APIs include:
 
 # ✨ Current Implementation
 
-✅ Passwordless Login
-
-✅ Xano Backend Integration
-
-✅ Session Creation
-
-✅ Trusted Device Flow
-
-✅ Waiting Approval Screen
-
-✅ Dashboard UI
-
-✅ REST API Integration
+- ✅ Passwordless Authentication
+- ✅ Xano Backend Integration
+- ✅ REST API Communication
+- ✅ Session Management
+- ✅ Trusted Device Verification
+- ✅ Enterprise Approval Workflow
+- ✅ Security Dashboard
+- ✅ Audit & Recovery Modules
+- ✅ Public Deployment on Vercel
 
 ---
 
-# 📈 Future Enhancements
+# 📈 Planned Enhancements
 
-- WebAuthn / Passkey Authentication
+- WebAuthn / Passkeys
+- Face ID / Touch ID Authentication
+- Windows Hello Support
 - Real Device Fingerprinting
 - Push Notification Approval
 - AI-based Risk Scoring
 - Geolocation Intelligence
-- Multi-factor Risk Policies
-- Live Analytics Dashboard
+- OAuth 2.0 & SSO
 - SIEM Integration
-- OAuth & SSO Support
 
 ---
 
@@ -222,7 +240,7 @@ Implemented REST APIs include:
 Clone the repository
 
 ```bash
-git clone https://github.com/DevOps-Tally/LoneBrewer.git
+git clone https://github.com/abhi-bhattacharjee/sentinel-identity.git
 ```
 
 Install dependencies
@@ -231,7 +249,7 @@ Install dependencies
 npm install
 ```
 
-Run development server
+Run locally
 
 ```bash
 npm run dev
@@ -256,7 +274,7 @@ KIIT University
 
 # 📜 License
 
-This project was developed for educational purposes and hackathon demonstration.
+Developed for educational purposes, portfolio demonstration, and hackathon exploration.
 
 ---
 
