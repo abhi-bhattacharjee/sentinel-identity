@@ -13,8 +13,13 @@ import { Route as WaitingRouteImport } from './routes/waiting'
 import { Route as LoginRouteImport } from './routes/login'
 import { Route as ShellRouteImport } from './routes/_shell'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as ShellSettingsRouteImport } from './routes/_shell.settings'
+import { Route as ShellSecurityRouteImport } from './routes/_shell.security'
+import { Route as ShellRiskRouteImport } from './routes/_shell.risk'
+import { Route as ShellRecoveryRouteImport } from './routes/_shell.recovery'
 import { Route as ShellDevicesRouteImport } from './routes/_shell.devices'
 import { Route as ShellDashboardRouteImport } from './routes/_shell.dashboard'
+import { Route as ShellAuditRouteImport } from './routes/_shell.audit'
 import { Route as ShellApprovalsRouteImport } from './routes/_shell.approvals'
 
 const WaitingRoute = WaitingRouteImport.update({
@@ -36,6 +41,26 @@ const IndexRoute = IndexRouteImport.update({
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ShellSettingsRoute = ShellSettingsRouteImport.update({
+  id: '/settings',
+  path: '/settings',
+  getParentRoute: () => ShellRoute,
+} as any)
+const ShellSecurityRoute = ShellSecurityRouteImport.update({
+  id: '/security',
+  path: '/security',
+  getParentRoute: () => ShellRoute,
+} as any)
+const ShellRiskRoute = ShellRiskRouteImport.update({
+  id: '/risk',
+  path: '/risk',
+  getParentRoute: () => ShellRoute,
+} as any)
+const ShellRecoveryRoute = ShellRecoveryRouteImport.update({
+  id: '/recovery',
+  path: '/recovery',
+  getParentRoute: () => ShellRoute,
+} as any)
 const ShellDevicesRoute = ShellDevicesRouteImport.update({
   id: '/devices',
   path: '/devices',
@@ -44,6 +69,11 @@ const ShellDevicesRoute = ShellDevicesRouteImport.update({
 const ShellDashboardRoute = ShellDashboardRouteImport.update({
   id: '/dashboard',
   path: '/dashboard',
+  getParentRoute: () => ShellRoute,
+} as any)
+const ShellAuditRoute = ShellAuditRouteImport.update({
+  id: '/audit',
+  path: '/audit',
   getParentRoute: () => ShellRoute,
 } as any)
 const ShellApprovalsRoute = ShellApprovalsRouteImport.update({
@@ -57,16 +87,26 @@ export interface FileRoutesByFullPath {
   '/login': typeof LoginRoute
   '/waiting': typeof WaitingRoute
   '/approvals': typeof ShellApprovalsRoute
+  '/audit': typeof ShellAuditRoute
   '/dashboard': typeof ShellDashboardRoute
   '/devices': typeof ShellDevicesRoute
+  '/recovery': typeof ShellRecoveryRoute
+  '/risk': typeof ShellRiskRoute
+  '/security': typeof ShellSecurityRoute
+  '/settings': typeof ShellSettingsRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/login': typeof LoginRoute
   '/waiting': typeof WaitingRoute
   '/approvals': typeof ShellApprovalsRoute
+  '/audit': typeof ShellAuditRoute
   '/dashboard': typeof ShellDashboardRoute
   '/devices': typeof ShellDevicesRoute
+  '/recovery': typeof ShellRecoveryRoute
+  '/risk': typeof ShellRiskRoute
+  '/security': typeof ShellSecurityRoute
+  '/settings': typeof ShellSettingsRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -75,8 +115,13 @@ export interface FileRoutesById {
   '/login': typeof LoginRoute
   '/waiting': typeof WaitingRoute
   '/_shell/approvals': typeof ShellApprovalsRoute
+  '/_shell/audit': typeof ShellAuditRoute
   '/_shell/dashboard': typeof ShellDashboardRoute
   '/_shell/devices': typeof ShellDevicesRoute
+  '/_shell/recovery': typeof ShellRecoveryRoute
+  '/_shell/risk': typeof ShellRiskRoute
+  '/_shell/security': typeof ShellSecurityRoute
+  '/_shell/settings': typeof ShellSettingsRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -85,10 +130,26 @@ export interface FileRouteTypes {
     | '/login'
     | '/waiting'
     | '/approvals'
+    | '/audit'
     | '/dashboard'
     | '/devices'
+    | '/recovery'
+    | '/risk'
+    | '/security'
+    | '/settings'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/login' | '/waiting' | '/approvals' | '/dashboard' | '/devices'
+  to:
+    | '/'
+    | '/login'
+    | '/waiting'
+    | '/approvals'
+    | '/audit'
+    | '/dashboard'
+    | '/devices'
+    | '/recovery'
+    | '/risk'
+    | '/security'
+    | '/settings'
   id:
     | '__root__'
     | '/'
@@ -96,8 +157,13 @@ export interface FileRouteTypes {
     | '/login'
     | '/waiting'
     | '/_shell/approvals'
+    | '/_shell/audit'
     | '/_shell/dashboard'
     | '/_shell/devices'
+    | '/_shell/recovery'
+    | '/_shell/risk'
+    | '/_shell/security'
+    | '/_shell/settings'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -137,6 +203,34 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_shell/settings': {
+      id: '/_shell/settings'
+      path: '/settings'
+      fullPath: '/settings'
+      preLoaderRoute: typeof ShellSettingsRouteImport
+      parentRoute: typeof ShellRoute
+    }
+    '/_shell/security': {
+      id: '/_shell/security'
+      path: '/security'
+      fullPath: '/security'
+      preLoaderRoute: typeof ShellSecurityRouteImport
+      parentRoute: typeof ShellRoute
+    }
+    '/_shell/risk': {
+      id: '/_shell/risk'
+      path: '/risk'
+      fullPath: '/risk'
+      preLoaderRoute: typeof ShellRiskRouteImport
+      parentRoute: typeof ShellRoute
+    }
+    '/_shell/recovery': {
+      id: '/_shell/recovery'
+      path: '/recovery'
+      fullPath: '/recovery'
+      preLoaderRoute: typeof ShellRecoveryRouteImport
+      parentRoute: typeof ShellRoute
+    }
     '/_shell/devices': {
       id: '/_shell/devices'
       path: '/devices'
@@ -151,6 +245,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ShellDashboardRouteImport
       parentRoute: typeof ShellRoute
     }
+    '/_shell/audit': {
+      id: '/_shell/audit'
+      path: '/audit'
+      fullPath: '/audit'
+      preLoaderRoute: typeof ShellAuditRouteImport
+      parentRoute: typeof ShellRoute
+    }
     '/_shell/approvals': {
       id: '/_shell/approvals'
       path: '/approvals'
@@ -163,14 +264,24 @@ declare module '@tanstack/react-router' {
 
 interface ShellRouteChildren {
   ShellApprovalsRoute: typeof ShellApprovalsRoute
+  ShellAuditRoute: typeof ShellAuditRoute
   ShellDashboardRoute: typeof ShellDashboardRoute
   ShellDevicesRoute: typeof ShellDevicesRoute
+  ShellRecoveryRoute: typeof ShellRecoveryRoute
+  ShellRiskRoute: typeof ShellRiskRoute
+  ShellSecurityRoute: typeof ShellSecurityRoute
+  ShellSettingsRoute: typeof ShellSettingsRoute
 }
 
 const ShellRouteChildren: ShellRouteChildren = {
   ShellApprovalsRoute: ShellApprovalsRoute,
+  ShellAuditRoute: ShellAuditRoute,
   ShellDashboardRoute: ShellDashboardRoute,
   ShellDevicesRoute: ShellDevicesRoute,
+  ShellRecoveryRoute: ShellRecoveryRoute,
+  ShellRiskRoute: ShellRiskRoute,
+  ShellSecurityRoute: ShellSecurityRoute,
+  ShellSettingsRoute: ShellSettingsRoute,
 }
 
 const ShellRouteWithChildren = ShellRoute._addFileChildren(ShellRouteChildren)
