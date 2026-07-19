@@ -35,7 +35,7 @@ const nav = [
 export function AppShell() {
   const pathname = useRouterState({ select: (s) => s.location.pathname });
   return (
-    <div className="flex min-h-screen w-full bg-background text-foreground">
+    <div className="flex min-h-dvh w-full bg-background text-foreground">
       {/* Sidebar */}
       <aside className="hidden w-64 shrink-0 border-r border-sidebar-border bg-sidebar lg:flex lg:flex-col">
         <div className="flex h-14 items-center border-b border-sidebar-border px-4">
@@ -110,7 +110,7 @@ export function AppShell() {
           </div>
           <div className="ml-auto flex items-center gap-2">
             <StatusBadge tone="success">Session verified</StatusBadge>
-            <Button variant="ghost" size="icon" className="h-8 w-8">
+            <Button variant="ghost" size="icon" className="h-8 w-8" aria-label="Notifications">
               <Bell className="h-4 w-4" />
             </Button>
             <DropdownMenu>
