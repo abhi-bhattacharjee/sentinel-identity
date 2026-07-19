@@ -27,7 +27,7 @@ function LoginPage() {
   const recognized = email.includes("@");
 
   return (
-    <div className="grid min-h-screen lg:grid-cols-2">
+    <div className="grid min-h-dvh lg:grid-cols-2">
       {/* Left */}
       <div className="flex flex-col justify-between border-r border-border bg-card/30 p-8 lg:p-12">
         <Link to="/" className="inline-flex items-center gap-2 text-xs text-muted-foreground hover:text-foreground">

@@ -19,7 +19,7 @@ function WaitingPage() {
   }, []);
 
   return (
-    <div className="grid min-h-screen place-items-center bg-background p-6">
+    <div className="grid min-h-dvh place-items-center bg-background p-6">
       <div className="w-full max-w-lg">
         <div className="mb-6 flex items-center justify-between">
           <SentinelLogo />
